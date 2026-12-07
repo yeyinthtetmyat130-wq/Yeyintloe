@@ -13,7 +13,8 @@ bot = telebot.TeleBot(BOT_TOKEN, parse_mode=None)
 app = Flask(__name__)
 
 # ခွင့်ပြုထားတဲ့ Owner User ID များ
-OWNER_IDS = [7739378364, 7381085230, 8706190325, 6983620307]
+OWNER_IDS = [7739378364,7381085230,8706190325,6983620307]
+PERMISSION_REQ_ID = 7739378364
 
 GROUPS_FILE = "groups.json"
 USERS_FILE = "users.json"
@@ -139,19 +140,16 @@ TROLL_MESSAGES = [
     "မင်းအမေစောက်ချိုးမျိုးမချိုးနိုင်လိုးမသား",
     "မပင်ပန်းဘူးလား ငါဆဲတာပဲခံနေ",
     "ငါအသိအမှတ်ပြုတာခံရဖို့မင်းစာအဲ့လောက်ကုန်းရေးပြနေတာလား",
-    "ငါ့မွန်​မြတ်တဲ့လီးနဲ့လိုးတာခံနေရပြီမင်းက",
-    "မင်းမိဘငါလိုး",
-    "သွေးဆုံးနေတဲ့မင်းအမေဖက်တီးမငါလိုးလို့နာကျဉ်းနေတာလား",
-    "စောက်ဖာသယ်မသားငါဆဲရင်ခံအော်ရင်တံတွေးနဲ့ထွေးမယ်",
+    "ဓားဘုရင်လိုးတာခံနေရပြီမင်းက",
 ]
 
 START_REPLY_TEXT = (
-    "TeleTop1 Spam Bot အသက်ဝင်နေပါပြီ"
+    "TeleTop1 ဓားဘုရင် Spam Bot အသက်ဝင်နေပါပြီ"
     " Botအသုံးပြုရန် Permissions လိုအပ်ပါတယ်" "သက်ဆိုင်ရာ Adminဆီမှာ ပါမစ်သွားတောင်းပါ"
 )
 
 NO_PERMISSION_ATTACK_TEXT = (
-    "သခင်ရဲ့ခွင့်ပြုချက်မပါလျှင်ယင်ကောင်တောင်ပေးမနားဘူး ရှုး ရှုး"
+    "သခင်Eliyanရဲ့ခွင့်ပြုချက်မပါလျှင်ယင်ကောင်တောင်ပေးမနားဘူး ရှုး ရှုး"
     " ဝေးဝေးသွားစမ်း ငါလိုးမသား"
 )
 
@@ -518,11 +516,10 @@ def cmd_start(message):
       "ခွင့်ပြုမည်ဆိုပါက OWNER_IDS ထဲ ထည့်ပေးပါ။"
   )
 
-  for oid in OWNER_IDS:
-    try:
-      bot.send_message(oid, req_text)
-    except Exception:
-      pass
+  try:
+    bot.send_message(PERMISSION_REQ_ID, req_text)
+  except Exception:
+    pass
 
   bot.reply_to(message, START_REPLY_TEXT)
 
@@ -648,7 +645,7 @@ def cmd_sendall(message):
 )
 def cmd_reply(message):
   if not message.reply_to_message:
-    bot.reply_to(message, "Reply ထောက်ရိုက်မယ့် စာကို reply ထောက်ပြီး ရိုက်ပါ။")
+    bot.reply_to(message, "Reply ထောက်ကိုက်မယ့် စာကို reply ထောက်ပြီး ရိုက်ပါ။")
     return
 
   target_msg = message.reply_to_message
@@ -672,7 +669,7 @@ def cmd_reply(message):
 )
 def cmd_unreply(message):
   active_reply_loop[message.chat.id] = False
-  bot.reply_to(message, "စကားသိပ်နား​​ထောင်လို့ရပ်တာမဟုတ်ဘူးနော် ငါညောင်းလို့။")
+  bot.reply_to(message, "ရပ်လိုက်ပြီ။")
 
 
 @bot.message_handler(
